@@ -1,0 +1,4 @@
+N,TotalTSRemaining,Start,End,AdjustedEnergy,AdjustedPower,SoC_(%),SoC_per_TS_(%),Min_SoC_(%),Min_Energy_(kWh),Remaining_Energy_of_Total_(kWh),Remaining_Energy_of_Min_(kWh),MinimunTSRemaining,PowerMinimun,Used_TS_VF1,Used_TS_V2G,IndexEV,Used_TS_VF2
+68,4,107,125,23.37387,5.10805,54.59,11.35,60.64,27.288,21.62613,3.91413,1,3.91413,[np.int64(107)],[],0.0,[]
+99,1,106,125,2.45626,42.54374,5.46,94.54,53.07,23.8815,42.54374,21.42524,1,21.42524,[],[],0.0,[]
+53,6,103,122,30.1496,2.43372,67.55999999999999,5.41,77.54,34.893,14.8504,4.743399999999999,2,2.37171,"[np.int64(103), np.int64(104), np.int64(105), np.int64(106)]",[],0.0,[]

@@ -1,0 +1,2 @@
+N,TotalTSRemaining,Start,End,AdjustedEnergy,AdjustedPower,SoC_(%),SoC_per_TS_(%),Min_SoC_(%),Min_Energy_(kWh),Remaining_Energy_of_Total_(kWh),Remaining_Energy_of_Min_(kWh),MinimunTSRemaining,PowerMinimun,Intervalos_Usados,IndexEV
+99,1,106,125,2.45626,42.54374,5.46,94.54,53.07,23.8815,42.54374,21.42524,1,21.42524,[],0.0
