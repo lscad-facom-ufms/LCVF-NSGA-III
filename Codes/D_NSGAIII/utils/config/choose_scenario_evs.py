@@ -31,7 +31,7 @@ from typing import Dict, Tuple, List, Optional
 SCENARIO_DIRS: Dict[int, str] = {
     1: "Boulder",
     2: "PaloAlto",
-    # 3: "OutraCidade",
+    3: "Norway",    # requires Datasets/ProcessedData/Vehicles/Norway/ with evp_nor_*.csv files
 }
 
 

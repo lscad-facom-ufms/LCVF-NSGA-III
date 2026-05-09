@@ -25,17 +25,11 @@ def hybrid_initial_population_modified(vf_matrix, n_individuals, problem, fully_
     n_timeslots = problem.n_timeslots
     n_var = problem.n_var
     
-    # Criar n_individuals cópias modificadas da solução Valley Filling
-    population_bool = np.zeros((n_individuals, n_vehicles, n_timeslots), dtype=np.bool_)
-    
-    # A primeira cópia é exatamente a solução Valley Filling
-    population_bool[0] = vf_matrix.copy()
-    
+    # Criar n_individuals cópias da solução Valley Filling em uma operação
+    population_bool = np.tile(vf_matrix, (n_individuals, 1, 1))
+
     # Criar variações da solução Valley Filling para o restante da população
     for i in range(1, n_individuals):
-        # Copiar a solução original
-        population_bool[i] = vf_matrix.copy()
-        
         # Escolher tipo de variação com base no índice
         variation_type = i % 4
         

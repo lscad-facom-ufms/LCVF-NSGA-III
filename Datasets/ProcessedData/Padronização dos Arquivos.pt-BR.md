@@ -161,12 +161,20 @@ Dentro, dois tipos de arquivos:
 
 ### Cities (`Data/Cities/{CityName}/`)
 - **Padrão:** `pc_{city3}_{yyyymmdd}[_{season}_{dow}][_vN].csv`
-- **Regex:** `^pc_[a-z]{3}_[0-9]{8}(?:_(summer|autumn|winter|spring)_(mon|tue|wed|thu|fri|sat|sun))?(?:_v[0-9]+)?\.csv$`
+- **Regex:**
+  - `^pc_[a-z]{3}_[0-9]{8}`
+  - `(?:_(summer|autumn|winter|spring)_(mon|tue|wed|thu|fri|sat|sun))?`
+  - `(?:_v[0-9]+)?\.csv$`
 
 ### Vehicles (`Data/Vehicles/{CityName}/`)
 - **Padrão:** `evp_bld_s{n}_{slug}[_vN].csv`
-- **Regex:** `^evp_bld_s[1-6]_[a-z0-9]+(?:_v[0-9]+)?\.csv$`
+- **Regex:**
+  - `^evp_bld_s[1-6]_[a-z0-9]+`
+  - `(?:_v[0-9]+)?\.csv$`
 
 ### Instances — Artefatos (CSV)
 - **Padrão:** `inst_{city3}_{yyyymmdd}[_{season}_{dow}]__s{n}[_vN].csv`
-- **Regex:** `^inst_[a-z]{3}_[0-9]{8}(?:_(summer|autumn|winter|spring)_(mon|tue|wed|thu|fri|sat|sun))?__s[1-6](?:_v[0-9]+)?\.csv$`
+- **Regex:**
+  - `^inst_[a-z]{3}_[0-9]{8}`
+  - `(?:_(summer|autumn|winter|spring)_(mon|tue|wed|thu|fri|sat|sun))?`
+  - `__s[1-6] (?:_v[0-9]+)?\.csv$`

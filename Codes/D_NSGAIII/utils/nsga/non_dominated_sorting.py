@@ -1,46 +1,57 @@
 import numpy as np
 
-#########################################
-# 4. Ordenação Não Dominada e Seleção Nichada
-#########################################
+
 def non_dominated_sorting(population, F_values, G_values):
     """
-    Realiza a ordenação não-dominada da população.
-    Retorna uma lista de fronts (cada front é uma lista de índices).
+    Ordenação não-dominada vetorizada (sem duplo loop Python).
+
+    Regras de dominância (constraint domination, Deb et al.):
+      - feasível domina infeasível sempre
+      - dois feasíveis: dominância de Pareto nos objetivos
+      - dois infeasíveis: menor violação total domina
     """
-    pop_size = population.shape[0]
-    domination_count = np.zeros(pop_size, dtype=int)
-    dominated_solutions = [set() for _ in range(pop_size)]
-    
-    total_violation = np.array([np.sum(G_values[i]) for i in range(pop_size)])
+    pop_size = len(population)
+
+    total_violation = np.sum(np.maximum(G_values, 0), axis=1)
     is_feasible = total_violation <= 0
-    
-    for p in range(pop_size):
-        for q in range(pop_size):
-            if p == q:
-                continue
-            if is_feasible[p] and not is_feasible[q]:
-                dominated_solutions[p].add(q)
-            elif not is_feasible[p] and is_feasible[q]:
-                domination_count[p] += 1
-            else:
-                if np.all(F_values[p] <= F_values[q]) and np.any(F_values[p] < F_values[q]):
-                    dominated_solutions[p].add(q)
-                elif np.all(F_values[q] <= F_values[p]) and np.any(F_values[q] < F_values[p]):
-                    domination_count[p] += 1
+
+    # ── Matriz de dominância (n × n): dominates[p, q] = True se p domina q ──
+    feas = is_feasible                          # (n,)
+    viol = total_violation                      # (n,)
+
+    # Caso 1: p feasível, q infeasível
+    case_feas_infeas = feas[:, None] & ~feas[None, :]          # (n, n)
+
+    # Caso 2: ambos feasíveis — dominância de Pareto
+    both_feas = feas[:, None] & feas[None, :]                  # (n, n)
+    Fp = F_values[:, None, :]                                   # (n, 1, m)
+    Fq = F_values[None, :, :]                                   # (1, n, m)
+    pareto = np.all(Fp <= Fq, axis=2) & np.any(Fp < Fq, axis=2)  # (n, n)
+
+    # Caso 3: ambos infeasíveis — menor violação domina
+    both_infeas = ~feas[:, None] & ~feas[None, :]              # (n, n)
+    viol_dom = viol[:, None] < viol[None, :]                   # (n, n)
+
+    dominates = case_feas_infeas | (both_feas & pareto) | (both_infeas & viol_dom)
+    np.fill_diagonal(dominates, False)
+
+    # domination_count[q] = nº de soluções que dominam q
+    domination_count = dominates.sum(axis=0).astype(int)        # (n,)
+
+    # ── Construção dos fronts ─────────────────────────────────────────
     fronts = []
-    first_front = [p for p in range(pop_size) if domination_count[p] == 0]
+    first_front = list(np.where(domination_count == 0)[0])
     fronts.append(first_front)
-    
+
     current_front = 0
     while fronts[current_front]:
         next_front = []
         for p in fronts[current_front]:
-            for q in dominated_solutions[p]:
-                domination_count[q] -= 1
-                if domination_count[q] == 0:
-                    next_front.append(q)
+            dominated_by_p = np.where(dominates[p])[0]
+            domination_count[dominated_by_p] -= 1
+            next_front.extend(dominated_by_p[domination_count[dominated_by_p] == 0].tolist())
         current_front += 1
         fronts.append(next_front)
+
     fronts.pop()
     return fronts

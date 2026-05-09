@@ -106,7 +106,7 @@ def plot_and_save_en(
 
     results_dir = ensure_results_dir(results_dir)
     fig_path = results_dir / filename
-    plt.savefig(fig_path, dpi=360, bbox_inches="tight")
+    plt.savefig(fig_path, dpi=100, bbox_inches="tight")
     ok(f"Figura salva em: {fig_path.resolve()}\n")
     # plt.show()  # opcional: descomente para exibir durante execução local
     plt.close(fig)

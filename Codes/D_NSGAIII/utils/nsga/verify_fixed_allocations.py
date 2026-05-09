@@ -40,8 +40,8 @@ def verify_fixed_allocations(population, problem, print_msg=True):
     
     if print_msg:
         if violations == 0:
-            print("✓ Todas as alocações fixas foram preservadas corretamente")
+            print("[OK] Todas as alocacoes fixas foram preservadas corretamente")
         else:
-            print(f"✗ Encontradas {violations} violações das alocações fixas")
+            print(f"[!!] Encontradas {violations} violacoes das alocacoes fixas")
     
     return violations == 0

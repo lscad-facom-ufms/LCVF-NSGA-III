@@ -43,11 +43,11 @@ def reproduction(population_packed, problem, crossover_rate, mutation_rate):
         # Mutação
         child1_bool = bit_flip_mutation_unpacked(child1_bool, mutation_rate, problem)
         child2_bool = bit_flip_mutation_unpacked(child2_bool, mutation_rate, problem)
-        
+
         # Reparo
         child1_bool = repair_individual_unpacked(child1_bool, problem)
         child2_bool = repair_individual_unpacked(child2_bool, problem)
-        
+
         # Empacotar
         child1_packed = pack_individual(child1_bool)
         child2_packed = pack_individual(child2_bool)

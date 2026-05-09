@@ -1,0 +1,2 @@
+n_vf_iterations,pop_size,max_gen,hybrid_ratio,init_mode,total_time_seconds,pareto_front_size,best_f1,best_f2,best_f3
+4,50,150,0.95,random,608.6987583637238,29,103091.20254,262809.7351059724,47898.59045999999

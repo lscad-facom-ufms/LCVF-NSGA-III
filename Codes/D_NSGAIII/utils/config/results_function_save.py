@@ -30,6 +30,7 @@ Exemplos
 from __future__ import annotations
 
 # ===== Stdlib =====
+from datetime import datetime
 from pathlib import Path, PurePath
 from typing import Union, Optional
 import re
@@ -138,22 +139,27 @@ def build_results_path(
     *,
     subdir: str = "NSGAIII",
     heuristic_alias: Optional[str] = None,
+    run_ts: Optional[str] = None,
 ) -> Path:
     """
     Constrói o caminho-base de resultados:
 
-        <path_root>/Results/<city_name>/<subdir>/[<heuristic_alias>/]<inst_name>
+        <path_root>/Results/<city_name>/<subdir>/[<heuristic_alias>/]<inst_name>/<YYYYMMDD-HHMM>
 
     Observação:
     - Se `heuristic_alias` for None/''/apenas espaços, a pasta de heurística é **omitida**.
+    - `run_ts` define o nome da subpasta de execução. Se None, usa a data/hora atual
+      no formato 'YYYYMMDD-HHMM'. Passe uma string explícita para fixar o valor
+      (útil para agrupar múltiplas execuções num mesmo experimento).
 
     Params
     ------
     path_root       : raiz do projeto (absoluto ou relativo)
     city_name       : nome da cidade (pasta)
-    inst_name       : nome da instância (pasta final)
+    inst_name       : nome da instância
     subdir          : subpasta do módulo/etapa (ex.: 'NSGAIII', 'VF')
     heuristic_alias : nome da heurística (opcional)
+    run_ts          : timestamp da execução no formato 'YYYYMMDD-HHMM' (opcional)
 
     Returns
     -------
@@ -166,6 +172,7 @@ def build_results_path(
         parts.append(str(heuristic_alias).strip())
 
     parts.append(inst_name)
+    parts.append(run_ts or datetime.now().strftime("%Y%m%d-%H%M"))
     return Path(*parts).resolve()
 
 

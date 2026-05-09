@@ -20,6 +20,8 @@ from pathlib import Path
 from typing import Union
 import pandas as pd
 
+from datetime import datetime
+
 from utils.config.resolve_repo_root import resolve_repo_root
 from utils.config.choose_scenario_evs import choose_scenario_dir, choose_scenario_file
 from utils.config.choose_schema_pc import choose_city, choose_city_file
@@ -27,6 +29,7 @@ from utils.config.helpers import info, ok, warn
 from utils.config.results_function_save import ensure_results_dir, build_instance_name, build_results_path
 from utils.config.update_pev_ts import sum_energy_by_timeslot
 from utils.config.save_figure_01b import plot_and_save_en
+from utils.hybrid.const_hiperparameters import POP_SIZE, MAX_GEN, HYBRID_RATIO, INIT_MODE, MUTATION_RATE, REF_PARTITIONS
 
 # =============================================================================
 # ========================== OBJETO DE CONFIGURAÇÃO ===========================
@@ -63,8 +66,10 @@ def run_pipeline(
     scenario_dir_choice: int,
     scenario_file_choice: int,
     file_pattern: str,
-    # heuristic_alias: str,
     decimal_digits: int,
+    init_mode: str = INIT_MODE,
+    pop_size: int = POP_SIZE,
+    max_gen: int = MAX_GEN,
 ) -> None:
     """
     Executa o fluxo completo de leitura, cálculo e geração de figura.
@@ -113,12 +118,27 @@ def run_pipeline(
         warn("Tamanho do vetor de PEv difere do número de linhas de data_en. Ajuste necessário se as granularidades forem diferentes.")
         # Em cenários reais, faça mapeamento/agg por TS aqui, se preciso.
 
+    # Atualiza Pmax_Tuc com a carga máxima possível (Pconv + carga EV total),
+    # necessário para que o LCVF use o Upper_Pc correto na busca binária.
+    data_en['Pmax_Tuc'] = (data_en['Pconv'] + timeslot_sums).round(decimal_digits)
+
     # 4) Construir nomes/caminhos de saída
     inst_name = build_instance_name(selected_file_name, selected_city_file, with_extension=False)
     ok(f"Instância: {inst_name}")
 
+    init_tag   = {'lcvf': 'lcv', 'random': 'rnd'}.get(init_mode, init_mode[:3])
+    ratio_tag  = f"r{int(round(HYBRID_RATIO * 100))}"   # r40, r50, r60
+    run_tag    = (
+        f"{datetime.now().strftime('%Y%m%d-%H%M')}"
+        f"_{init_tag}"
+        f"_p{pop_size}"
+        f"_g{max_gen}"
+        f"_{ratio_tag}"
+        f"_ref{REF_PARTITIONS}"
+        f"_mut{str(MUTATION_RATE).replace('.', '')}"
+    )
     # results_dir = build_results_path(repo_root, city_name, heuristic_alias, inst_name, subdir="NSGAIII")
-    results_dir = build_results_path(repo_root, city_name, inst_name, subdir="NSGAIII")
+    results_dir = build_results_path(repo_root, city_name, inst_name, subdir="NSGAIII", run_ts=run_tag)
     ensure_results_dir(results_dir)
 
     # 5) Plotar e salvar figura
